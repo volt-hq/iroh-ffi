@@ -23,6 +23,17 @@ no npm `1.1.1-volt.1` package exists or may be reused.
 - Volt Iroh-core authenticated relay reconnect:
   `5cd4d861c0546538e3912a1847c5c264873c2bcb`
 
+`1.1.1-volt.4` is the next npm release. `1.1.1-volt.3` was a Swift-only
+release; no npm `1.1.1-volt.3` package exists or may be reused. It repins
+Iroh core to `31118e6b287c9f6941f0d3e302bfbc799592fdae`, which adds:
+
+- Apple private UDP optimization made opt-in (also in Swift `v1.1.1-volt.3`):
+  `0a414d96e41322a0f0f2cc5d294c380689e6c9b1`
+- Upstream relay backoff cancellation (n0-computer/iroh#4444), cherry-picked:
+  `b0113fc28c6a1e42226f4cb27fb4a975b77f3bb3`. A relay actor cancelled by `reconnectRelay` while waiting out
+  a dial backoff no longer wakes later and overwrites the replacement's
+  connected status (volt-hq/Volt#1006).
+
 The reactor fix keeps synchronous `watch*` registration on N-API's Tokio
 runtime so registration cannot panic on a foreign caller thread. The Volt
 relay patch exposes URLs only for statuses where `is_connected()` is true.
@@ -157,7 +168,7 @@ logout reported failure.
 From the repository root:
 
 ```bash
-cargo make prepare-owned-npm-release 1.1.1-volt.2
+cargo make prepare-owned-npm-release 1.1.1-volt.4
 cargo make test-js
 ```
 
@@ -181,10 +192,10 @@ set -euo pipefail
 git fetch origin volt/owned-iroh
 branch_head=$(git rev-parse origin/volt/owned-iroh)
 test "$(git rev-parse HEAD)" = "$branch_head"
-git tag -s -a npm-v1.1.1-volt.2 "$branch_head" \
-  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.2"
-git verify-tag npm-v1.1.1-volt.2
-git push origin refs/tags/npm-v1.1.1-volt.2
+git tag -s -a npm-v1.1.1-volt.4 "$branch_head" \
+  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.4"
+git verify-tag npm-v1.1.1-volt.4
+git push origin refs/tags/npm-v1.1.1-volt.4
 ```
 
 Do not create a `v*` tag for an owned npm release. The `npm-release`
@@ -199,9 +210,9 @@ for every package.
 After publication, verify registry metadata and provenance before consumption:
 
 ```bash
-npm view @hansjm10/volt-iroh@1.1.1-volt.2 --json \
+npm view @hansjm10/volt-iroh@1.1.1-volt.4 --json \
   name version dist-tags optionalDependencies repository license
-npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.2 --json \
+npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.4 --json \
   name version os cpu libc repository license
 npm trust list @hansjm10/volt-iroh
 ```
