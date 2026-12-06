@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 
 import { inspectNativeBinary, jsRoot, releaseConfig } from '../scripts/release-config.mjs'
-import { finalizeTargetBuild } from '../scripts/target-build-output.mjs'
+import { finalizeTargetBuild, verifyDarwinArtifactLoads } from '../scripts/target-build-output.mjs'
 
 function run(script, args = [], env = process.env) {
   return spawnSync(process.execPath, [script, ...args], {
@@ -62,6 +62,27 @@ test('target build finalization creates only the trusted suffixed artifact', () 
 
     writeFileSync(source, 'replacement')
     assert.throws(() => finalizeTargetBuild(directory, spec), /refusing to replace stale target artifact/)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('darwin release artifacts must load on the macOS builder', () => {
+  const darwin = releaseConfig.targets.find((spec) => spec.package.os.includes('darwin'))
+  const linux = releaseConfig.targets.find((spec) => spec.package.os.includes('linux'))
+  const directory = mkdtempSync(join(tmpdir(), 'volt-iroh-load-'))
+  const artifact = join(directory, `iroh.${darwin.suffix}.node`)
+  try {
+    writeFileSync(artifact, 'not a Mach-O image')
+    assert.equal(verifyDarwinArtifactLoads(artifact, linux, { platform: 'linux', arch: 'x64' }), false)
+    assert.throws(
+      () => verifyDarwinArtifactLoads(artifact, darwin, { platform: 'linux', arch: 'x64' }),
+      /must be built on a .* macOS host/,
+    )
+    assert.throws(
+      () => verifyDarwinArtifactLoads(artifact, darwin, { platform: 'darwin', arch: darwin.package.cpu[0] }),
+      /does not load on this host/,
+    )
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }

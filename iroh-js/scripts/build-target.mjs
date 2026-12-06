@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { targetByTriple } from './release-config.mjs'
-import { finalizeTargetBuild } from './target-build-output.mjs'
+import { finalizeTargetBuild, verifyDarwinArtifactLoads } from './target-build-output.mjs'
 
 const args = process.argv.slice(2)
 const targetFlag = args.indexOf('--target')
@@ -26,7 +26,7 @@ execFileSync(process.execPath, [napiCli, 'build', '--release', '--strip', ...arg
   cwd: jsRoot,
   stdio: 'inherit',
 })
-finalizeTargetBuild(jsRoot, spec)
+verifyDarwinArtifactLoads(finalizeTargetBuild(jsRoot, spec), spec)
 execFileSync(process.execPath, [resolve(jsRoot, 'scripts', 'harden-generated-loader.mjs')], {
   cwd: jsRoot,
   stdio: 'inherit',

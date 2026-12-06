@@ -66,7 +66,7 @@ const manifest = {
   },
 }
 
-assert.ok(manifest.buildEnvironment.rustc?.includes('rustc 1.97.1'), manifest.buildEnvironment.rustc)
+assert.ok(manifest.buildEnvironment.rustc?.includes('rustc 1.99.1'), manifest.buildEnvironment.rustc)
 assert.equal(manifest.buildEnvironment.node, 'v24.9.0')
 assert.ok(
   manifest.buildEnvironment.runnerEnvironment || process.env.CI !== 'true',
