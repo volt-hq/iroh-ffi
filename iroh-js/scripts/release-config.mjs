@@ -11,6 +11,12 @@ assert.equal(releaseConfig.schemaVersion, 1)
 assert.equal(releaseConfig.targets.length, 11)
 assert.equal(new Set(releaseConfig.targets.map(({ target }) => target)).size, 11)
 assert.equal(new Set(releaseConfig.targets.map(({ suffix }) => suffix)).size, 11)
+assert.match(releaseConfig.rustToolchain, /^\d+\.\d+\.\d+$/)
+
+/** Whether `rustc --version [--verbose]` output names the pinned release toolchain. */
+export function isPinnedRustc(versionOutput) {
+  return typeof versionOutput === 'string' && versionOutput.startsWith(`rustc ${releaseConfig.rustToolchain} `)
+}
 
 export const targetByTriple = new Map(
   releaseConfig.targets.map((target) => [target.target, target]),

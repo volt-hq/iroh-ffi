@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import {
   expectedBinaryName,
   inspectNativeBinary,
+  isPinnedRustc,
   jsRoot,
   sha256,
   targetByTriple,
@@ -66,7 +67,7 @@ const manifest = {
   },
 }
 
-assert.ok(manifest.buildEnvironment.rustc?.includes('rustc 1.99.1'), manifest.buildEnvironment.rustc)
+assert.ok(isPinnedRustc(manifest.buildEnvironment.rustc), manifest.buildEnvironment.rustc)
 assert.equal(manifest.buildEnvironment.node, 'v24.9.0')
 assert.ok(
   manifest.buildEnvironment.runnerEnvironment || process.env.CI !== 'true',

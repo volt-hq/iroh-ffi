@@ -37,10 +37,12 @@ or may be reused. npm `1.1.1-volt.4` repinned Iroh core to
 Do not consume npm `1.1.1-volt.4`: its `darwin-arm64` addon does not load on
 macOS 27. It was linked against the macOS 27.2 SDK, and Rust 1.97.1's
 `rust-objcopy` strip left the LINKEDIT string pool 4-byte aligned, which dyld
-rejects for binaries stamped with the 27 SDK. `1.1.1-volt.5` carries the same
+rejects for binaries stamped with the 27 SDK. `1.1.1-volt.6` carries the same
 source, built with Rust 1.99.1, whose strip keeps the pool 8-byte aligned. The
 macOS build now loads the darwin artifact before accepting it, because no
-binding-test job runs the darwin release artifact.
+binding-test job runs the darwin release artifact. The `npm-v1.1.1-volt.5` tag
+failed artifact verification before publishing (a stale Rust pin in the
+verifier); no npm `1.1.1-volt.5` package exists or may be reused.
 
 The reactor fix keeps synchronous `watch*` registration on N-API's Tokio
 runtime so registration cannot panic on a foreign caller thread. The Volt
@@ -176,7 +178,7 @@ logout reported failure.
 From the repository root:
 
 ```bash
-cargo make prepare-owned-npm-release 1.1.1-volt.5
+cargo make prepare-owned-npm-release 1.1.1-volt.6
 cargo make test-js
 ```
 
@@ -200,10 +202,10 @@ set -euo pipefail
 git fetch origin volt/owned-iroh
 branch_head=$(git rev-parse origin/volt/owned-iroh)
 test "$(git rev-parse HEAD)" = "$branch_head"
-git tag -s -a npm-v1.1.1-volt.5 "$branch_head" \
-  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.5"
-git verify-tag npm-v1.1.1-volt.5
-git push origin refs/tags/npm-v1.1.1-volt.5
+git tag -s -a npm-v1.1.1-volt.6 "$branch_head" \
+  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.6"
+git verify-tag npm-v1.1.1-volt.6
+git push origin refs/tags/npm-v1.1.1-volt.6
 ```
 
 Do not create a `v*` tag for an owned npm release. The `npm-release`
@@ -218,9 +220,9 @@ for every package.
 After publication, verify registry metadata and provenance before consumption:
 
 ```bash
-npm view @hansjm10/volt-iroh@1.1.1-volt.5 --json \
+npm view @hansjm10/volt-iroh@1.1.1-volt.6 --json \
   name version dist-tags optionalDependencies repository license
-npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.5 --json \
+npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.6 --json \
   name version os cpu libc repository license
 npm trust list @hansjm10/volt-iroh
 ```

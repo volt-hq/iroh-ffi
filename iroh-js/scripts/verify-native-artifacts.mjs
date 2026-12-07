@@ -6,6 +6,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import {
   expectedBinaryName,
   inspectNativeBinary,
+  isPinnedRustc,
   releaseConfig,
   sha256,
   targetByTriple,
@@ -46,7 +47,7 @@ for (const manifestPath of jsonManifests) {
   assert.deepEqual(manifest.trustedInputs, spec.trustedInputs)
   assert.deepEqual(Object.keys(manifest.systemPackageVersions).sort(), [...(spec.systemPackages ?? [])].sort())
   for (const version of Object.values(manifest.systemPackageVersions)) assert.ok(version)
-  assert.match(manifest.buildEnvironment?.rustc ?? '', /^rustc 1\.97\.1\b/)
+  assert.ok(isPinnedRustc(manifest.buildEnvironment?.rustc), `${manifest.target} was not built with rustc ${releaseConfig.rustToolchain}: ${manifest.buildEnvironment?.rustc}`)
   assert.equal(manifest.buildEnvironment?.node, 'v24.9.0')
   assert.ok(manifest.buildEnvironment?.runnerEnvironment)
 

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { inspectNativeBinary, jsRoot, releaseConfig } from '../scripts/release-config.mjs'
+import { inspectNativeBinary, isPinnedRustc, jsRoot, releaseConfig } from '../scripts/release-config.mjs'
 import { finalizeTargetBuild, verifyDarwinArtifactLoads } from '../scripts/target-build-output.mjs'
 
 function run(script, args = [], env = process.env) {
@@ -65,6 +65,15 @@ test('target build finalization creates only the trusted suffixed artifact', () 
   } finally {
     rmSync(directory, { recursive: true, force: true })
   }
+})
+
+test('native manifests must name the pinned release toolchain', () => {
+  const pinned = releaseConfig.rustToolchain
+  assert.ok(isPinnedRustc(`rustc ${pinned} (0123456789 2026-01-01)\nbinary: rustc\n`))
+  assert.ok(isPinnedRustc(`rustc ${pinned} (0123456789 2026-01-01) (Homebrew)`))
+  assert.equal(isPinnedRustc(`rustc ${pinned}0 (0123456789 2026-01-01)`), false)
+  assert.equal(isPinnedRustc('rustc 1.0.0 (0123456789 2015-05-15)'), false)
+  assert.equal(isPinnedRustc(undefined), false)
 })
 
 test('darwin release artifacts must load on the macOS builder', () => {
