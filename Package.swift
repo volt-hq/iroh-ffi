@@ -24,7 +24,7 @@ import Foundation
 // commit on the release branch, marked `[skip swift-release]`), so the value
 // here always matches the IrohLib.xcframework.zip attached to the GitHub
 // release — never a cross-host determinism game.
-let releaseTag = "v1.1.1-volt.3"
+let releaseTag = "v1.1.1-volt.7"
 let releaseChecksum = "c051aff6500fef54764578fcf83849d3ff9871436efd966c62fa752f4a3b0f36"
 
 let packageDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
