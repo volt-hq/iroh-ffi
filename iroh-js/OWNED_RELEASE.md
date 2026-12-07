@@ -44,6 +44,25 @@ binding-test job runs the darwin release artifact. The `npm-v1.1.1-volt.5` tag
 failed artifact verification before publishing (a stale Rust pin in the
 verifier); no npm `1.1.1-volt.5` package exists or may be reused.
 
+npm `1.1.1-volt.7` moves Iroh core from upstream 1.0.2 to upstream **v1.6.0**
+(`9432590936f1bb9b7ad6d3933d5584c0da1478fd`). The core is volt-hq/iroh
+`volt/iroh-1.6`, pinned at `d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83`: upstream
+v1.6.0 plus these rebased Volt commits.
+
+- Authenticated relay reconnect: `2ab440023e` (from `5cd4d861`)
+- Apple private UDP optimization opt-in: `235551f3d4` (from `0a414d96`)
+- Relay backoff regression test: `2836fc3f80` (from `31118e6b`). Upstream
+  n0-computer/iroh#4444 is part of v1.6.0, so the fix needs no cherry-pick.
+- Reconnected relay adopted as home after it left the relay map: `d3b2bbf7c1`.
+  Since 1.6, removing the last relay clears the home relay.
+
+The binding code needs no change for 1.6. Upstream iroh-ffi 1.2.0 adds no
+binding code this fork lacks; its Rust fixes are already carried.
+`iroh-services` stays at 1.0.0, as upstream iroh-ffi 1.2.0 also does; it
+still pulls `portmapper`/`netwatch` 0.19 next to the 0.20 versions Iroh core
+uses. Relay protocol v3 is offered with v2 and v1, so v1/v2-only relays such
+as iroh-relay 1.0.3 keep working.
+
 The reactor fix keeps synchronous `watch*` registration on N-API's Tokio
 runtime so registration cannot panic on a foreign caller thread. The Volt
 relay patch exposes URLs only for statuses where `is_connected()` is true.
@@ -178,7 +197,7 @@ logout reported failure.
 From the repository root:
 
 ```bash
-cargo make prepare-owned-npm-release 1.1.1-volt.6
+cargo make prepare-owned-npm-release 1.1.1-volt.7
 cargo make test-js
 ```
 
@@ -202,10 +221,10 @@ set -euo pipefail
 git fetch origin volt/owned-iroh
 branch_head=$(git rev-parse origin/volt/owned-iroh)
 test "$(git rev-parse HEAD)" = "$branch_head"
-git tag -s -a npm-v1.1.1-volt.6 "$branch_head" \
-  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.6"
-git verify-tag npm-v1.1.1-volt.6
-git push origin refs/tags/npm-v1.1.1-volt.6
+git tag -s -a npm-v1.1.1-volt.7 "$branch_head" \
+  -m "npm: @hansjm10/volt-iroh@1.1.1-volt.7"
+git verify-tag npm-v1.1.1-volt.7
+git push origin refs/tags/npm-v1.1.1-volt.7
 ```
 
 Do not create a `v*` tag for an owned npm release. The `npm-release`
@@ -220,9 +239,9 @@ for every package.
 After publication, verify registry metadata and provenance before consumption:
 
 ```bash
-npm view @hansjm10/volt-iroh@1.1.1-volt.6 --json \
+npm view @hansjm10/volt-iroh@1.1.1-volt.7 --json \
   name version dist-tags optionalDependencies repository license
-npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.6 --json \
+npm view @hansjm10/volt-iroh-darwin-arm64@1.1.1-volt.7 --json \
   name version os cpu libc repository license
 npm trust list @hansjm10/volt-iroh
 ```

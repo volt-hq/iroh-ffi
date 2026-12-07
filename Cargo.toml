@@ -17,9 +17,9 @@ rust-version = "1.91"
 members = ["iroh-js"]
 
 [patch.crates-io]
-iroh = { git = "https://github.com/volt-hq/iroh.git", rev = "31118e6b287c9f6941f0d3e302bfbc799592fdae" }
-iroh-base = { git = "https://github.com/volt-hq/iroh.git", rev = "31118e6b287c9f6941f0d3e302bfbc799592fdae" }
-iroh-relay = { git = "https://github.com/volt-hq/iroh.git", rev = "31118e6b287c9f6941f0d3e302bfbc799592fdae" }
+iroh = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
+iroh-base = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
+iroh-relay = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
 
 [package.metadata.maturin]
 name = "iroh"
