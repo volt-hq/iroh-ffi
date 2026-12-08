@@ -14,7 +14,7 @@ concurrency:
 
 env:
   IROH_FORCE_STAGING_RELAYS: "1"
-  DEVELOPER_DIR: /Applications/Xcode-26.6.0.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode-27.2.0.app/Contents/Developer
   IROH_IOS_SIM_DEST: platform=iOS Simulator,name=iPhone 17 Pro,OS=26.5
 
 jobs:

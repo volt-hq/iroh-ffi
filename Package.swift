@@ -24,8 +24,8 @@ import Foundation
 // commit on the release branch, marked `[skip swift-release]`), so the value
 // here always matches the IrohLib.xcframework.zip attached to the GitHub
 // release — never a cross-host determinism game.
-let releaseTag = "v1.1.1-volt.3"
-let releaseChecksum = "c051aff6500fef54764578fcf83849d3ff9871436efd966c62fa752f4a3b0f36"
+let releaseTag = "v1.1.1-volt.7"
+let releaseChecksum = "e7bafd83c602bfcaea6f0055faf5622a785e9f7b0b2b6e6ceae5c851b49af35a"
 
 let packageDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let localBuiltBinary = packageDir
@@ -69,7 +69,10 @@ let package = Package(
               // (the nw_* / nw_path_monitor_* symbols) on Apple platforms.
               .linkedFramework("Network"),
               // iroh's netwatch queries WiFi interfaces via CoreWLAN on macOS.
-              .linkedFramework("CoreWLAN", .when(platforms: [.macOS]))
+              .linkedFramework("CoreWLAN", .when(platforms: [.macOS])),
+              // netdev reads DNS servers through libresolv (res_9_*) on iOS
+              // and Mac Catalyst; a static library cannot carry that link.
+              .linkedLibrary("resolv", .when(platforms: [.iOS, .macCatalyst]))
             ]),
         irohBinary,
         .testTarget(
