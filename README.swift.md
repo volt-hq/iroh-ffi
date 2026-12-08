@@ -17,5 +17,6 @@ cargo make swift-xcframework # full iOS + macOS xcframework (release)
 - Build. Confirm `IrohLib` is listed under `Frameworks, Libraries, and Embedded
   Content` (re-add with `+` if not).
 - Add `SystemConfiguration` and `CoreWLAN` as Frameworks (iroh's netwatch needs
-  them on Apple platforms).
+  them on Apple platforms), and link `libresolv.tbd` on iOS (netdev reads DNS
+  servers through it).
 - `import IrohLib` in Swift.

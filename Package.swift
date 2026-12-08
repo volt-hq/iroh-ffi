@@ -69,7 +69,10 @@ let package = Package(
               // (the nw_* / nw_path_monitor_* symbols) on Apple platforms.
               .linkedFramework("Network"),
               // iroh's netwatch queries WiFi interfaces via CoreWLAN on macOS.
-              .linkedFramework("CoreWLAN", .when(platforms: [.macOS]))
+              .linkedFramework("CoreWLAN", .when(platforms: [.macOS])),
+              // netdev reads DNS servers through libresolv (res_9_*) on iOS
+              // and Mac Catalyst; a static library cannot carry that link.
+              .linkedLibrary("resolv", .when(platforms: [.iOS, .macCatalyst]))
             ]),
         irohBinary,
         .testTarget(
