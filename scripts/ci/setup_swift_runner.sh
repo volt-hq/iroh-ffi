@@ -5,8 +5,8 @@
 set -euo pipefail
 
 test "$(uname -m)" = arm64
-test "${DEVELOPER_DIR:?}" = /Applications/Xcode-26.6.0.app/Contents/Developer
-xcodebuild -version | grep -Fx 'Xcode 26.6'
+test "${DEVELOPER_DIR:?}" = /Applications/Xcode-27.2.0.app/Contents/Developer
+xcodebuild -version | grep -Fx 'Xcode 27.2'
 # Homebrew and the numbered rustup installation lack the Apple target libs.
 # The existing stable installation contains them. Verify its exact compiler
 # below; never update the channel or change the runner's default toolchain.
