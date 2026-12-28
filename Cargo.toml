@@ -17,9 +17,9 @@ rust-version = "1.91"
 members = ["iroh-js"]
 
 [patch.crates-io]
-iroh = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
-iroh-base = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
-iroh-relay = { git = "https://github.com/volt-hq/iroh.git", rev = "d3b2bbf7c191b23d6c6de14158a8cb57c3e82e83" }
+iroh = { git = "https://github.com/volt-hq/iroh.git", rev = "af5396e72cbea524a381dcedf25f50366dc13df1" }
+iroh-base = { git = "https://github.com/volt-hq/iroh.git", rev = "af5396e72cbea524a381dcedf25f50366dc13df1" }
+iroh-relay = { git = "https://github.com/volt-hq/iroh.git", rev = "af5396e72cbea524a381dcedf25f50366dc13df1" }
 
 [package.metadata.maturin]
 name = "iroh"
@@ -41,7 +41,7 @@ anyhow = "1.0.69"
 async-trait = "0.1.80"
 # App Store builds must exclude Iroh's optional Apple-private UDP APIs.
 # The owned core pin also removes that default for transitive Iroh consumers.
-iroh = { version = "1.0.0", default-features = false, features = ["metrics", "portmapper", "tls-ring"] }
+iroh = { version = "1.7.0", default-features = false, features = ["metrics", "portmapper", "tls-ring-ml-kem"] }
 iroh-base = { version = "1.0.0" }
 iroh-metrics = { version = "1.0.0" }
 iroh-relay = { version = "1.0.0", default-features = false }
