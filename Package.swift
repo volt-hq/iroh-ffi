@@ -25,7 +25,7 @@ import Foundation
 // here always matches the IrohLib.xcframework.zip attached to the GitHub
 // release — never a cross-host determinism game.
 let releaseTag = "v1.1.1-volt.8"
-let releaseChecksum = "e7bafd83c602bfcaea6f0055faf5622a785e9f7b0b2b6e6ceae5c851b49af35a"
+let releaseChecksum = "dc9fae6221c87a44859384cf0e6c927e4da4f46e9d270bf3309262a540005073"
 
 let packageDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let localBuiltBinary = packageDir
